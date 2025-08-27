@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Students of {{ teacher.name }} (ID: {{ teacher.id }})</h3>
+<div class="card">
+  <div class="card-body table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Marks</th>
+          <th>Attendance</th>
+          <th>Assignment</th>
+          <th>Prediction</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.id }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.age or '' }}</td>
+          <td>{{ s.marks or '' }}</td>
+          <td>{{ s.attendance or '' }}</td>
+          <td>{{ s.assignment_score or '' }}</td>
+          <td>{{ s.prediction or '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
